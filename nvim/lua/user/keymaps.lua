@@ -71,6 +71,13 @@ wk.add({
 		"<cmd>lua vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())<cr>",
 		desc = "Toggle Inlay Hints",
 	},
+	{
+		"grz",
+		function()
+			vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+		end,
+		desc = "Toggle Diagnostics",
+	},
 	{ "<leader>w", "<cmd> noa w<cr>", desc = "Write without formatting" },
 
 	-- Git
