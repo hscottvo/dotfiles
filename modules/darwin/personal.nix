@@ -5,6 +5,7 @@
   flake.darwinModules.personal = {
     homebrew.casks = [
       "discord"
+      "ladybird"
     ];
   };
 }

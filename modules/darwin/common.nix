@@ -22,7 +22,6 @@
         "ghostty"
         "localsend"
         "maccy"
-        "vial"
       ];
     };
 
