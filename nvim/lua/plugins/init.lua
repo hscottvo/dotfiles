@@ -7,3 +7,5 @@ vim.pack.add({
 -- Load each plugin's setup and mappings after the packages are available.
 require("plugins.oil")
 require("plugins.conform")
+require("plugins.telescope")
+require("plugins.treesitter")
