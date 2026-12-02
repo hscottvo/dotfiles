@@ -1,6 +1,5 @@
--- Editor options and leader keys.
 vim.g.mapleader = " "
 
 require("plugins")
+require("settings")
 
--- Editor-wide keymaps.
