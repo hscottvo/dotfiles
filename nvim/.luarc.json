@@ -1,0 +1,11 @@
+{
+  "workspace": {
+    "library": [],
+    "checkThirdParty": false,
+    "ignoreDir": true,
+    "ignoreSubmodules": true
+  },
+  "diagnostics": {
+    "disable": ["redefined-global"]
+  }
+}
