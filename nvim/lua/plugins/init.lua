@@ -1,5 +1,6 @@
 require("plugins.blink")
 require("plugins.conform")
+require("plugins.git")
 require("plugins.lsp")
 require("plugins.oil")
 require("plugins.theme")
