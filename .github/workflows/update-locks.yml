@@ -2,7 +2,7 @@ name: update-locks
 
 # Weekly bump of both lockfiles, committed to main ONLY if every check passes:
 #   - flake.lock  (nix inputs)
-#   - nvim/lazy-lock.json (neovim plugins), validated by `Lazy! sync`
+#   - nvim/nvim-pack-lock.json (neovim plugins), updated by vim.pack
 # Validation is split by platform because the configs can't all be evaluated on
 # one OS: the darwin/mac-home configs import-from-derivation into aarch64-darwin
 # builds (and the reverse for the Linux configs). So Linux configs are checked
@@ -55,21 +55,23 @@ jobs:
         run: |
           set -euo pipefail
           # Point neovim at the repo's config; keep data/state/cache in temp so
-          # the only file touched in the tree is nvim/lazy-lock.json.
+          # the only file touched in the tree is nvim/nvim-pack-lock.json.
           export XDG_CONFIG_HOME="$RUNNER_TEMP/xdg-config"
           export XDG_DATA_HOME="$RUNNER_TEMP/xdg-data"
           export XDG_STATE_HOME="$RUNNER_TEMP/xdg-state"
           export XDG_CACHE_HOME="$RUNNER_TEMP/xdg-cache"
           mkdir -p "$XDG_CONFIG_HOME"
           ln -sfn "$GITHUB_WORKSPACE/nvim" "$XDG_CONFIG_HOME/nvim"
-          # `Lazy! sync` updates every plugin to its latest allowed revision,
-          # rewrites lazy-lock.json, and runs each plugin's build step; it exits
-          # non-zero (failing the job) if any install or build fails.
           nix shell \
             nixpkgs#neovim nixpkgs#git nixpkgs#gcc nixpkgs#gnumake \
             nixpkgs#nodejs nixpkgs#tree-sitter nixpkgs#ripgrep nixpkgs#fd \
             nixpkgs#curl nixpkgs#unzip \
-            --command nvim --headless "+Lazy! sync" +qa
+            --command nvim --headless -u "$XDG_CONFIG_HOME/nvim/init.lua" -l /dev/stdin <<'LUA'
+          assert(vim.v.errmsg == "", vim.v.errmsg)
+          if #vim.pack.get(nil, { info = false }) > 0 then
+            vim.pack.update(nil, { force = true })
+          end
+          LUA
 
       - name: Publish updated lockfiles
         uses: actions/upload-artifact@v7
@@ -77,7 +79,7 @@ jobs:
           name: locks
           path: |
             flake.lock
-            nvim/lazy-lock.json
+            nvim/nvim-pack-lock.json
           include-hidden-files: true
           retention-days: 1
 
@@ -136,9 +138,9 @@ jobs:
             git commit -m "flake.lock: weekly input bump"
             changed=1
           fi
-          if ! git diff --quiet nvim/lazy-lock.json; then
-            git add nvim/lazy-lock.json
-            git commit -m "nvim: weekly plugin bump (lazy-lock.json)"
+          if ! git diff --quiet nvim/nvim-pack-lock.json; then
+            git add nvim/nvim-pack-lock.json
+            git commit -m "nvim: weekly plugin bump (nvim-pack-lock.json)"
             changed=1
           fi
           if [ "$changed" = 1 ]; then
