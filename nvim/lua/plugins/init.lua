@@ -1,4 +1,5 @@
 require("plugins.conform")
+require("plugins.lsp")
 require("plugins.oil")
 require("plugins.theme")
 require("plugins.telescope")
