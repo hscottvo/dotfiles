@@ -1,6 +1,7 @@
 vim.pack.add({
 	"https://github.com/dlyongemallo/diffview-plus.nvim",
 	"https://github.com/lewis6991/gitsigns.nvim",
+	"https://github.com/kdheepak/lazygit.nvim",
 }, { confirm = false })
 
 require("which-key").add({ "<leader>g", group = "Git" })
@@ -41,3 +42,5 @@ end, { desc = "Toggle file history" })
 vim.keymap.set("n", "<leader>gH", function()
 	toggle_diffview("repo_history")
 end, { desc = "Toggle repo history" })
+
+vim.keymap.set("n", "<leader>gg", "<cmd>LazyGit<cr>", { desc = "Open LazyGit" })
