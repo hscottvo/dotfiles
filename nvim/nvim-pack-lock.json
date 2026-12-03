@@ -13,6 +13,10 @@
       "rev": "68ba77c0a12f4b9527fa74fb6be9a34358a88bf3",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
+    "hop.nvim": {
+      "rev": "68e6e9bf896857ec66a775d430b949a53956b8e6",
+      "src": "https://github.com/Borber/hop.nvim"
+    },
     "lualine.nvim": {
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim"

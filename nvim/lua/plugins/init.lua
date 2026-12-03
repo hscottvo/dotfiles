@@ -1,6 +1,7 @@
 require("plugins.which-key")
 require("plugins.completion")
 require("plugins.conform")
+require("plugins.hop")
 require("plugins.git")
 require("plugins.lsp")
 require("plugins.statusline")
