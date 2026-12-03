@@ -9,6 +9,10 @@
       "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
       "src": "https://github.com/stevearc/conform.nvim"
     },
+    "diffview-plus.nvim": {
+      "rev": "6b51ca09103ca24ad11da718c83800203ab48138",
+      "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
+    },
     "gitsigns.nvim": {
       "rev": "68ba77c0a12f4b9527fa74fb6be9a34358a88bf3",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
@@ -57,10 +61,6 @@
     "telescope.nvim": {
       "rev": "1e1bab730218eaf97fce743be3f56e51075928ac",
       "src": "https://github.com/nvim-telescope/telescope.nvim"
-    },
-    "vague.nvim": {
-      "rev": "c9bdc33539c7a6260000326c4da6b2e7ab428079",
-      "src": "https://github.com/vague2k/vague.nvim"
     },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
