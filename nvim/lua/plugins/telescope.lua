@@ -22,3 +22,5 @@ vim.keymap.set("n", "<leader>fb", builtin.buffers, {
 vim.keymap.set("n", "<leader>fh", builtin.help_tags, {
 	desc = "Find help",
 })
+
+require("which-key").add({ "<leader>f", group = "Find" })

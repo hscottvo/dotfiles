@@ -1,3 +1,4 @@
+require("plugins.which-key")
 require("plugins.blink")
 require("plugins.conform")
 require("plugins.git")
