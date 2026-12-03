@@ -16,6 +16,12 @@ vim.pack.add({
 	"https://github.com/nvim-treesitter/nvim-treesitter",
 }, { confirm = false })
 
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(args)
+		pcall(vim.treesitter.start, args.buf)
+	end,
+})
+
 require("nvim-treesitter").install({
 	"javascript",
 	"lua",
