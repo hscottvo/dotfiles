@@ -1,5 +1,5 @@
 require("plugins.which-key")
-require("plugins.blink")
+require("plugins.completion")
 require("plugins.conform")
 require("plugins.git")
 require("plugins.lsp")
