@@ -1,4 +1,8 @@
 {
+  "runtime": {
+    "path": ["lua/?.lua", "lua/?/init.lua"],
+    "pathStrict": true
+  },
   "workspace": {
     "library": [],
     "checkThirdParty": false,
